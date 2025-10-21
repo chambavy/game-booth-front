@@ -1,0 +1,36 @@
+<div class="card h-100 p-3">
+    <h5>{{ booth.boothName }}</h5>
+    <p>Price/hour: {{ booth.pricePerHour }}</p>
+    <p *ngIf="booth.specialFeatures">Features: {{ booth.specialFeatures }}</p>
+
+    <div *ngIf="booth.isRunning">
+        <button class="btn btn-danger" (click)="stopSession()">Stop</button>
+        <p>Remaining: {{ formatTime(booth.remainingSeconds || 0) }}</p>
+    </div>
+
+    <div *ngIf="!booth.isRunning">
+        <button class="btn btn-success" (click)="openSessionPopup()">Start</button>
+    </div>
+
+    <!-- Popup form -->
+    <div *ngIf="showPopup" class="popup">
+        <div class="popup-content p-3 border bg-light">
+            <h6>Start Session</h6>
+            <div class="row mb-2 align-items-center">
+                <label class="col-sm-3 col-form-label">Customer Name</label>
+                <div class="col-sm-9">
+                    <!-- <input type="number" class="form-control" [(ngModel)]="booth.pricePerHour" name="price" required /> -->
+                    <input type="text" class="form-control" [(ngModel)]="customerName" name="customerName" required />
+                </div>
+            </div>
+            <div class="row mb-2 align-items-center">
+                <label class="col-sm-3 col-form-label">Hours</label>
+                <div class="col-sm-9">
+                    <input class="form-control mb-2" placeholder="Hours" type="number" [(ngModel)]="hours" />
+                </div>
+            </div>
+            <button class="btn btn-primary me-2" (click)="startSession()">Begin</button>
+            <button class="btn btn-secondary" (click)="showPopup=false">Cancel</button>
+        </div>
+    </div>
+</div>

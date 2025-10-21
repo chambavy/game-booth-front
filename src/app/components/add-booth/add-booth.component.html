@@ -1,0 +1,30 @@
+<div class="card p-3 mb-3">
+    <h5 class="mb-3">Add Booth</h5>
+    <form (ngSubmit)="addBooth()">
+        <div class="row mb-2 align-items-center">
+            <label class="col-sm-3 col-form-label">Name</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" [(ngModel)]="booth.boothName" name="name" required />
+            </div>
+        </div>
+
+        <div class="row mb-2 align-items-center">
+            <label class="col-sm-3 col-form-label">Price/hour</label>
+            <div class="col-sm-9">
+                <input type="number" class="form-control" [(ngModel)]="booth.pricePerHour" name="price" required />
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <label class="col-sm-3 col-form-label">Features</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" [(ngModel)]="booth.specialFeatures" name="specialFeatures"
+                    required />
+            </div>
+        </div>
+
+        <div class="text-end">
+            <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+    </form>
+</div>
